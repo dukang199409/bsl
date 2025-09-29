@@ -98,7 +98,7 @@
 	          <tr> 
 	            <td width="120" align="right">V型冲击力温度T(℃):</td>
 	            <td width="210" align="right">
-	            	<input name="impactT"  class="easyui-numberbox" type="text" data-options="required:false,min:0,precision:0,validType:'length[0,10]'" style="width:200px;"></input>
+	            	<input name="impactT"  class="easyui-numberbox" type="text" data-options="required:false,validType:'length[0,10]'" style="width:200px;"></input>
 	            </td><td width="120" align="right">V型冲击力数值1(J):</td>
 	            <td width="210" align="right">
 	            	<input name="impactN1"  class="easyui-textbox" type="text" data-options="required:false,validType:'length[0,20]'" style="width:200px;"></input>

@@ -976,15 +976,15 @@
     	ROUND(q.mechanical_l - 1) mechanical_l,
     	case when q.impact_T is null then 20 else ROUND(q.impact_T) end impact_T,
     	case when q.impact_N1 is null or q.impact_N1 = ''
-    	then '合格' else q.impact_N1 end impact_N1,
+    	then '' else q.impact_N1 end impact_N1,
     	case when q.impact_N2 is null or q.impact_N2 = ''
-    	then '合格' else q.impact_N2 end impact_N2,
+    	then '' else q.impact_N2 end impact_N2,
     	case when q.impact_N3 is null or q.impact_N3 = ''
-    	then '合格' else q.impact_N3 end impact_N3,
+    	then '' else q.impact_N3 end impact_N3,
     	case when q.bendWC is null or q.bendWC = ''
-    	then '合格' else q.bendWC end bendWC,
+    	then '' else q.bendWC end bendWC,
     	case when q.bendYB is null or q.bendYB = ''
-    	then '合格' else q.bendYB end bendYB
+    	then '' else q.bendYB end bendYB
 	from(	
 		select 
 			p.prod_out_carno,
@@ -1053,15 +1053,15 @@
     	then ROUND(q.mechanical_l - 5) else ROUND(q.mechanical_l - 3) end mechanical_l,
     	case when q.impact_T is null then 20 else ROUND(q.impact_T) end impact_T,
     	case when q.impact_N1 is null or q.impact_N1 = ''
-    	then '合格' else q.impact_N1 end impact_N1,
+    	then '' else q.impact_N1 end impact_N1,
     	case when q.impact_N2 is null or q.impact_N2 = ''
-    	then '合格' else q.impact_N2 end impact_N2,
+    	then '' else q.impact_N2 end impact_N2,
     	case when q.impact_N3 is null or q.impact_N3 = ''
-    	then '合格' else q.impact_N3 end impact_N3,
+    	then '' else q.impact_N3 end impact_N3,
     	case when q.bendWC is null or q.bendWC = ''
-    	then '合格' else q.bendWC end bendWC,
+    	then '' else q.bendWC end bendWC,
     	case when q.bendYB is null or q.bendYB = ''
-    	then '合格' else q.bendYB end bendYB
+    	then '' else q.bendYB end bendYB
 	from(	
 		select 
 			p.prod_out_carno,
