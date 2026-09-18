@@ -607,7 +607,7 @@ var TT = BSL = {
         } else if(val == '8'){
         	return 'LG600';
         } else if(val == '9'){
-        	return 'LG700';
+        	return 'LG700L';
         } else if(val == 'A'){
         	return 'LG700XL';
         } else if(val == 'J'){
@@ -628,6 +628,8 @@ var TT = BSL = {
         	return 'Q550D';
         } else if(val == 'S'){
         	return 'Qste700TM';
+        } else if(val == 'T'){
+        	return '700L';
         } else {
         	return val; 
         }
