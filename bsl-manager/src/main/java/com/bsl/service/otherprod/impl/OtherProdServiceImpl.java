@@ -223,6 +223,7 @@ public class OtherProdServiceImpl implements OtherProdService {
 
 		//参数赋值
 		bslProductInfo.setUpdDate(new Date());
+		bslProductInfo.setProdPrintWeight(bslProductInfo.getProdRelWeight());
 		
 		int result = bslProductInfoMapper.updateByPrimaryKeySelective(bslProductInfo);
 		if(result<0){
