@@ -971,8 +971,8 @@
     	q.chemical_Cr, 
     	q.chemical_Cu, 
     	q.chemical_Nb, 
-    	ROUND(q.mechanical_s * 1.05) mechanical_s,
-    	ROUND(q.mechanical_b * 1.02) mechanical_b,
+    	ROUND(q.mechanical_s * 1.02) mechanical_s,
+    	ROUND(q.mechanical_b * 1.01) mechanical_b,
     	ROUND(q.mechanical_l - 1) mechanical_l,
     	case when q.impact_T is null then 20 else ROUND(q.impact_T) end impact_T,
     	case when q.impact_N1 is null or q.impact_N1 = ''
