@@ -48,9 +48,11 @@ public interface BslProductInfoMapper {
     List<BslProductInfoCollect> querySaleOutBillWaste(QueryExample queryExample);
     List<BslProductInfoCollect> querySaleOutByProds(QueryExample queryExample);
     List<BslOutProductDetailInfo> querySaleOutGroup(QueryCriteria queryCriteria);
-    //20231221之前的使用old
-    List<BslProductQualityInfo> prodQualityInfoOld(QueryCriteria queryCriteria);
-    //20231221之后的使用新的
+    //20231221之前的使用xs
+    List<BslProductQualityInfo> prodQualityInfo20231221(QueryCriteria queryCriteria);
+    //20261207之前的使用
+    List<BslProductQualityInfo> prodQualityInfo20261207(QueryCriteria queryCriteria);
+    //20261207之后的使用
     List<BslProductQualityInfo> prodQualityInfo(QueryCriteria queryCriteria);
     
     List<BslSaleCarInfo> prodSaleCarInfo(QueryCriteria queryCriteria);

@@ -110,10 +110,14 @@ public class QualityPrintServiceImpl implements QualityPrintService{
 		
 		List<BslProductQualityInfo> lists = new ArrayList<BslProductQualityInfo>();
 		//调用sql查询,20231221之前的调用老处理方法
-		if(before1221(prodOutCarno)) {
-			lists = bslProductInfoMapper.prodQualityInfoOld(queryCriteria);
-		}else {
+		if(before1221(prodOutCarno) == 1) {
+			lists = bslProductInfoMapper.prodQualityInfo20231221(queryCriteria);
+		}else if(before1221(prodOutCarno) == 2){
+			lists = bslProductInfoMapper.prodQualityInfo20261207(queryCriteria);
+		}else if(before1221(prodOutCarno) == 3){
 			lists = bslProductInfoMapper.prodQualityInfo(queryCriteria);
+		}else {
+			lists = bslProductInfoMapper.prodQualityInfo20231221(queryCriteria);
 		}
 		
 		//分页处理
@@ -133,35 +137,43 @@ public class QualityPrintServiceImpl implements QualityPrintService{
 		List<BslProductQualityInfo> lists = new ArrayList<BslProductQualityInfo>();
 		//调用sql查询,20231221之前的调用老处理方法
 		if(cars.size()>0) {
-			if(before1221(cars.get(0))) {
-				lists = bslProductInfoMapper.prodQualityInfoOld(queryCriteria);
-			}else {
+			if(before1221(cars.get(0)) == 1) {
+				lists = bslProductInfoMapper.prodQualityInfo20231221(queryCriteria);
+			}else if(before1221(cars.get(0)) == 2){
+				lists = bslProductInfoMapper.prodQualityInfo20261207(queryCriteria);
+			}else if(before1221(cars.get(0)) == 3){
 				lists = bslProductInfoMapper.prodQualityInfo(queryCriteria);
+			}else {
+				lists = bslProductInfoMapper.prodQualityInfo20231221(queryCriteria);
 			}
 		}else {
-			lists = bslProductInfoMapper.prodQualityInfoOld(queryCriteria);
+			lists = bslProductInfoMapper.prodQualityInfo20231221(queryCriteria);
 		}
 		return lists;
 	}
 	
 	/**
-	 * 判断日期是否大于20231221
+	 * 判断日期
+	 * 是否大于20231221
+	 * 是否大于20261207
 	 * @param carno
 	 * @return
 	 */
-	public boolean before1221(String carno) {
+	public int before1221(String carno) {
 		if(carno.length()<9) {
-			return false;
+			return 0;
 		}
 		try {
 			int dateInt = Integer.valueOf(carno.substring(1, 9));
-			if(dateInt >= 20231221) {
-				return false;
+			if(dateInt <= 20231221) {
+				return 1;
+			}else if(dateInt >20231221 && dateInt <= 20261207) {
+				return 2;
 			}else {
-				return true;
+				return 3;
 			}
 		} catch (Exception e) {
-			return false;
+			return 0;
 		}
 	}
 	
