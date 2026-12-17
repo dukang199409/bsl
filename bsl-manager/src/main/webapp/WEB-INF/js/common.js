@@ -616,6 +616,8 @@ var TT = BSL = {
         	return 'LG700QT';
         } else if(val == 'D'){
         	return 'LG960QT';
+        } else if(val == 'E'){
+        	return 'Q690MD';
         } else if(val == 'J'){
         	return 'Q355D';
         } else if(val == 'K'){
